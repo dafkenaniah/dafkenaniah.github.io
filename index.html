@@ -3,1570 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kenneth Davis - Technical Leadership Portfolio</title>
+    <meta name="description" content="Kenneth Davis leads game QA and builds self-service tools for release risk, bug waiver reviews, and automation ROI.">
+    <title>Kenneth Davis | Game QA &amp; Automation</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            color-scheme: light;
+            --ink: #252238;
+            --muted: #514d64;
+            --accent: #4b347d;
+            --border: #ddd7e9;
+            --paper: #f7f5fa;
+            --tint: #f1ebf8;
         }
 
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-padding-top: 1rem; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f8f9fa;
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
         }
-
-        .hero-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>') repeat;
-            opacity: 0.3;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero-title {
-            font-size: 3em;
-            margin-bottom: 15px;
-            font-weight: 700;
-        }
-
-        .hero-subtitle {
-            font-size: 1.4em;
-            opacity: 0.9;
-            margin-bottom: 30px;
-        }
-
-        .hero-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .hero-stat {
-            background: rgba(255,255,255,0.15);
-            padding: 20px;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-        }
-
-        .hero-stat-number {
-            font-size: 2.5em;
-            font-weight: bold;
-            color: #1abc9c;
-            margin-bottom: 5px;
-            text-align: center;
-            width: 100%;
-        }
-
-        .hero-stat-number-long {
-            font-size: 2.15em;
-            line-height: 1.2;
-        }
-
-        .hero-stat-label {
-            font-size: 1em;
-            opacity: 0.9;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .section {
-            background: white;
-            margin: 30px 0;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        .section-title {
-            font-size: 2.2em;
-            color: #2c3e50;
-            margin-bottom: 30px;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 15px;
-            display: flex;
-            align-items: center;
-        }
-
-        .section-icon {
-            font-size: 1.2em;
-            margin-right: 15px;
-        }
-
-        .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 25px;
-            margin: 30px 0;
-        }
-
-        .achievement-card {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 12px;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-
-        .achievement-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .achievement-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .achievement-card:hover::before {
-            left: 100%;
-        }
-
-        .achievement-title {
-            font-size: 1.3em;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        .achievement-impact {
-            font-size: 2em;
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: #fff;
-        }
-
-        .achievement-description {
-            font-size: 0.95em;
-            opacity: 0.9;
-            line-height: 1.5;
-        }
-
-        .category-section {
-            background: #f8f9fa;
-            padding: 30px;
-            border-radius: 12px;
-            margin: 25px 0;
-            border-left: 5px solid #3498db;
-        }
-
-        .category-title {
-            font-size: 1.6em;
-            color: #2c3e50;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-        }
-
-        .category-icon {
-            margin-right: 12px;
-            font-size: 1.2em;
-        }
-
-        .contribution-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .contribution-item {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #27ae60;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-        }
-
-        .contribution-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-        }
-
-        .contribution-title {
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 8px;
-        }
-
-        .contribution-description {
-            font-size: 0.9em;
-            color: #666;
-            line-height: 1.4;
-        }
-
-        .impact-metric {
-            background: #e3f2fd;
-            padding: 8px 12px;
-            border-radius: 20px;
-            font-size: 0.8em;
-            color: #1976d2;
-            display: inline-block;
-            margin-top: 8px;
-            font-weight: bold;
-        }
-
-        .navigation {
-            background: #2c3e50;
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .nav-menu {
-            display: flex;
-            justify-content: center;
-            list-style: none;
-            gap: 15px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .nav-item {
-            color: white;
-            text-decoration: none;
-            padding: 8px 15px;
-            border-radius: 8px;
-            transition: background 0.3s ease;
-            font-weight: 500;
-            font-size: 0.9em;
-            text-align: center;
-            white-space: nowrap;
-            min-height: 40px;
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-item:hover {
-            background: #34495e;
-            color: white;
-            text-decoration: none;
-        }
-
-        .nav-item.active {
-            background: #3498db;
-        }
-
-        .highlight-banner {
-            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
-            color: white;
-            padding: 25px;
-            margin: 30px 0;
-            border-radius: 12px;
-            text-align: center;
-            position: relative;
-        }
-
-        .highlight-banner::before {
-            content: '🏆';
-            font-size: 1.5em;
-            position: absolute;
-            top: -12px;
-            left: 30px;
-            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
-            padding: 8px;
-            border-radius: 50%;
-            border: 2px solid white;
-            z-index: 1;
-        }
-
-        .highlight-text {
-            font-size: 1.4em;
-            font-weight: bold;
-            margin-top: 5px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .tooltip {
-            position: relative;
-            cursor: help;
-            display: inline-block;
-        }
-
-        .achievement-card .tooltip::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%) translateY(-10px);
-            background: rgba(0,0,0,0.9);
-            color: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            white-space: nowrap;
-            z-index: 10000;
-            font-size: 0.8em;
-            font-weight: normal;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            max-width: 200px;
-            white-space: normal;
-            text-align: center;
-            border: 1px solid rgba(255,255,255,0.3);
-        }
-
-        .achievement-card .tooltip::before {
-            content: '';
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%) translateY(-4px);
-            border: 6px solid transparent;
-            border-top-color: rgba(0,0,0,0.9);
-            z-index: 10000;
-            opacity: 0;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        .achievement-card .tooltip:hover::after {
-            opacity: 1;
-            transform: translateX(-50%) translateY(-15px);
-        }
-
-        .achievement-card .tooltip:hover::before {
-            opacity: 1;
-            transform: translateX(-50%) translateY(-9px);
-        }
-
-        .tooltip:hover::after,
-        .tooltip:hover::before {
-            opacity: 1;
-        }
-
-        .innovation-timeline {
-            position: relative;
-            padding: 20px 0;
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-left: 40px;
-            margin-bottom: 30px;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 5px;
-            width: 12px;
-            height: 12px;
-            background: #3498db;
-            border-radius: 50%;
-            border: 3px solid white;
-            box-shadow: 0 0 0 3px #3498db;
-        }
-
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            left: 13px;
-            top: 25px;
-            width: 2px;
-            height: calc(100% + 10px);
-            background: #3498db;
-        }
-
-        .timeline-item:last-child::after {
-            display: none;
-        }
-
-        .timeline-content {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-        }
-
-        .timeline-title {
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 8px;
-        }
-
-        .timeline-description {
-            color: #666;
-            font-size: 0.9em;
-        }
-
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.2em;
-            }
-            
-            .hero-stats {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
-            }
-            
-            .achievements-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .nav-menu {
-                gap: 8px;
-                justify-content: center;
-            }
-
-            .nav-item {
-                padding: 6px 12px;
-                font-size: 0.8em;
-                min-height: 35px;
-            }
-
-            .section {
-                padding: 25px 20px;
-                margin: 20px 0;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .nav-menu {
-                flex-direction: column;
-                gap: 5px;
-                width: 100%;
-            }
-
-            .nav-item {
-                width: 90%;
-                margin: 0 auto;
-                justify-content: center;
-            }
-        }
+        a { color: var(--accent); text-underline-offset: .2em; }
+        a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+        h1, h2, h3 { line-height: 1.2; margin: 0; }
+        h1 { font-size: clamp(2.65rem, 7vw, 4.5rem); letter-spacing: -.04em; }
+        h2 { font-size: clamp(1.65rem, 4vw, 2.35rem); letter-spacing: -.025em; }
+        h3 { font-size: 1.14rem; }
+        p { margin: .85rem 0 0; }
+        .wrap { width: min(68rem, calc(100% - 2.5rem)); margin-inline: auto; }
+        .skip-link { position: absolute; top: .5rem; left: .5rem; padding: .5rem 1rem; background: white; translate: 0 -200%; }
+        .skip-link:focus { translate: 0; z-index: 1; }
+        .site-nav { background: white; border-bottom: 1px solid var(--border); }
+        .site-nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.35rem; list-style: none; margin: 0; padding: .9rem 0; }
+        .site-nav a { display: inline-block; padding: .25rem 0; font-size: .92rem; font-weight: 650; }
+        .hero { background: linear-gradient(120deg, #342458, #52367d); color: white; padding: clamp(3rem, 8vw, 5rem) 0; }
+        .role { font-size: 1.15rem; font-weight: 650; color: #f2dcff; }
+        .hero .intro { max-width: 47rem; font-size: clamp(1.06rem, 2.7vw, 1.28rem); }
+        .links { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin-top: 1.25rem; }
+        .links a { font-weight: 650; }
+        .hero a { color: white; }
+        .hero .primary-link { display: inline-block; background: white; color: var(--accent); border-radius: .45rem; padding: .45rem .85rem; }
+        .hero .links { align-items: center; }
+        main { padding: 1.5rem 0 2.5rem; }
+        section { padding: clamp(1.1rem, 4vw, 2.25rem); background: white; border: 1px solid var(--border); border-radius: .8rem; margin-bottom: 1.2rem; }
+        section > p { max-width: 75ch; }
+        .metrics, .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin: 1.3rem 0 0; }
+        .metrics > div, .cards > article { background: var(--tint); border-radius: .55rem; padding: 1rem; }
+        .metrics dt { color: var(--accent); font-size: 1.55rem; font-weight: 750; line-height: 1.2; }
+        .metrics dd { margin: .35rem 0 0; }
+        .cards p { margin-top: .45rem; }
+        .steps, .stages { margin: 1rem 0 0; padding-inline-start: 1.45rem; }
+        .steps li, .stages li { margin-top: .6rem; padding-inline-start: .28rem; }
+        .steps li::marker { color: var(--accent); font-weight: 750; }
+        .note { padding: .7rem 1rem; border-inline-start: .25rem solid var(--accent); background: var(--tint); }
+        .muted { color: var(--muted); }
+        footer { border-top: 1px solid var(--border); background: white; padding: 1.25rem 0; }
+        footer p { margin: 0; }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navigation">
-        <div class="nav-container">
-            <ul class="nav-menu">
-                <li><a href="#achievements" class="nav-item active">Key Achievements</a></li>
-                <li><a href="#automation" class="nav-item">Automation Leadership</a></li>
-                <li><a href="#ai-innovation" class="nav-item">AI Innovation</a></li>
-                <li><a href="#infrastructure" class="nav-item">Infrastructure</a></li>
-                <li><a href="#aws-project" class="nav-item">AWS Cloud Project</a></li>
-                <li><a href="#leadership" class="nav-item">Cross-Functional Leadership</a></li>
-                <li><a href="#recognition" class="nav-item">Recognition</a></li>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Portfolio">
+        <div class="wrap">
+            <ul>
+                <li><a href="#achievements">Title Health Check</a></li>
+                <li><a href="#waivers">Waiver review</a></li>
+                <li><a href="#automation">Automation ROI</a></li>
+                <li><a href="#aws-project">AWS pipeline</a></li>
+                <li><a href="#ai-innovation">Other workflows</a></li>
+                <li><a href="#leadership">QA leadership</a></li>
             </ul>
         </div>
     </nav>
-
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="hero-content">
-            <h1 class="hero-title">Kenneth Davis</h1>
-            <p class="hero-subtitle">Technical Test Leadership | AI & Automation Innovation | Cross-Functional Collaboration</p>
-            <div class="hero-stats">
-                <div class="hero-stat">
-                    <div class="hero-stat-number">AI</div>
-                    <div class="hero-stat-label">Innovation Leader</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-number">Cross</div>
-                    <div class="hero-stat-label">Functional Bridge</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-number hero-stat-number-long">Platform</div>
-                    <div class="hero-stat-label">Builder</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="hero-stat-number">Culture</div>
-                    <div class="hero-stat-label">Transformer</div>
-                </div>
+    <header class="hero">
+        <div class="wrap">
+            <h1>Kenneth Davis</h1>
+            <p class="role">Game QA leadership, automation, and AI</p>
+            <p class="intro">I look for work people have to do over and over, then make it easier for the next person. At PlayStation, that’s meant everything from giving a QA request a clear owner to building AI-assisted apps that let a test lead run a release audit with a button press.</p>
+            <div class="links">
+                <a class="primary-link" href="#achievements">See how the audit works</a>
+                <a href="mailto:KennethDavisQA@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/kenneth-davis-977039246/">LinkedIn</a>
             </div>
         </div>
-    </section>
-
-    <div class="container">
-        <!-- Key Achievements -->
-        <section id="achievements" class="section">
-            <h2 class="section-title">
-                <span class="section-icon">🏆</span>
-                Key Achievements & Strategic Impact
-            </h2>
-
-            <div class="highlight-banner">
-                <div class="highlight-text">
-                    Transformed organizational capabilities through AI-powered automation, infrastructure development, and cross-functional innovation
+    </header>
+    <main id="main" class="wrap">
+        <section id="achievements" aria-labelledby="title-health">
+            <h2 id="title-health">Title Health Check</h2>
+            <p>A title-health review used to take about 90 minutes of pulling data, reading bug histories, and building a report. I used AI to help me build an AWS-hosted app that does that work at the press of a button. A lead can review the full audit, rescore a single bug, or pull a short briefing for Production and directors.</p>
+            <p>I designed it around how QA actually reads a bug. The app pulls from Jira, Confluence, and Redshift and weighs things like what a player would see, where they’d hit the issue, how often it happens, and where the game is in development. Sari looks for changed evidence. Bob explains why an issue surfaced and can answer questions from the report. Reviewers can follow a finding back to the source and see where evidence is missing.</p>
+            <dl class="metrics">
+                <div>
+                    <dt>~90 minutes</dt>
+                    <dd>Manual baseline for one title-health review</dd>
                 </div>
+                <div>
+                    <dt>23,000+</dt>
+                    <dd>Historical defect records available as context</dd>
+                </div>
+                <div>
+                    <dt>2,375 findings</dt>
+                    <dd>Covered by an accepted waiver review report for one title</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section id="waivers" aria-labelledby="waiver-heading">
+            <h2 id="waiver-heading">Give every waiver an owner</h2>
+            <p>Some bugs are hard to fix close to launch. If we decide to ship with one, I want the people making that call to see what players could run into, why we’re accepting it, and who owns the decision. I built a review around those questions so the decision stays visible after the status changes.</p>
+            <ol class="steps">
+                <li><strong>Put the evidence in front of the lead.</strong> Show the original Jira issue, relevant comments, the waiver rationale, and potential player impact together.</li>
+                <li><strong>Name the decision owner.</strong> A reviewer owns the decision to accept the risk, ask for more evidence, or bring the issue back to Production and Engineering.</li>
+                <li><strong>Keep the decision visible.</strong> Record the reason and any follow-up in the shared review so stakeholders can see what was accepted, who owns it, and what still needs attention.</li>
+            </ol>
+            <p class="note">AI flags issues worth another look and can suggest wording for a follow-up. The reviewer makes the call. In one case I verified, reading the relevant Jira comments changed the assessment.</p>
+        </section>
+
+        <section id="automation" aria-labelledby="roi-heading">
+            <h2 id="roi-heading">Measure what each action gives back</h2>
+            <p>I tie ROI to completed actions, like running an audit, reusing a report, rescoring a bug, or running a smoke test. I start with what that action took by hand, then compare it with the work people still do and the cost to build, run, and maintain it.</p>
+            <div class="cards">
+                <article>
+                    <h3>Hours saved</h3>
+                    <p>Multiply the manual effort avoided per action by completed runs. Deduct the hands-on review and upkeep that still take time.</p>
+                </article>
+                <article>
+                    <h3>Hours created for other work</h3>
+                    <p>Track where the team can put that time back to work, such as exploratory testing, added regression coverage, or triage. Estimate available capacity and report actual redeployment when we can verify it.</p>
+                </article>
+                <article>
+                    <h3>Complexity reduced</h3>
+                    <p>Compare the steps, tools, handoffs, and skills the task takes before and after. The audit went from querying, reconciling, and formatting by hand to starting a run and reviewing the evidence.</p>
+                </article>
             </div>
+            <p>For Title Health Check, I used the 90-minute manual baseline and actual processing costs. I priced setup, fresh scoring, reuse, and incremental rescoring separately so leadership could see what it would cost to run again. For earlier game-test automation, we tracked 3,329 cumulative hours credited for reinvestment on one title.</p>
+        </section>
 
-            <div class="achievements-grid">
-                <div class="achievement-card">
-                    <div class="achievement-title">🤖 Automation Revolution</div>
-                    <div class="achievement-impact">Culture Change</div>
-                    <div class="achievement-description">
-                        Led automation scaling across multiple projects. 
-                        Transformed automation tools from "useless" perception to widely adopted platform.
-                    </div>
-                </div>
+        <section id="aws-project" aria-labelledby="infrastructure">
+            <h2 id="infrastructure">I build and run the AWS pipeline</h2>
+            <p>I set up the AWS environment myself so I could see what happened between the button press and the published report. I track source refresh, AI scoring, and report publication as separate steps. If one fails, I can see where it stopped and what evidence is current.</p>
+            <ul class="stages">
+                <li><strong>Collect.</strong> Pull current issue data and title context, and record which sources contributed to the run.</li>
+                <li><strong>Analyze.</strong> Apply title rules, check the highest-risk issues first, and use checkpoints to resume interrupted work.</li>
+                <li><strong>Publish.</strong> Give leadership a short view of launch threats, stability, and player impact, with links back to the findings for anyone who wants to check the call.</li>
+            </ul>
+            <p>I set up access by title, verified backups, and added logs for diagnosing failures. I also worked with IT to get a Windows VM provisioned for automation, configured its connector, and verified it could lead a run while using Jira work completed by a Mac on that same run.</p>
+            <p>For an earlier weekly game-health report, I built the AWS deployment and data checks myself. The pipeline replaced about two hours of manual weekly report assembly and caught discrepancies between source data and the published totals.</p>
+        </section>
 
-                <div class="achievement-card">
-                    <div class="achievement-title">📊 AI-Powered Reporting</div>
-                    <div class="achievement-impact">Process Transform</div>
-                    <div class="achievement-description">
-                        Automated weekly reporting process. Created AWS-hosted dashboards 
-                        with AI analysis and professional styling consistency.
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-title">🎪 Enterprise Event Leadership</div>
-                    <div class="achievement-impact">Summit Lead</div>
-                    <div class="achievement-description">
-                        QA representation at Enterprise AI/ML Summit. Built ML clustering app for 
-                        participant matching, managed networking for entire conference.
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-title">🧠 AI Integration Pioneer</div>
-                    <div class="achievement-impact">Platform Builder</div>
-                    <div class="achievement-description">
-                        Secured AI Gateway API keys, deployed VibeCoding apps, created test case generation, 
-                        callstack analysis, and comprehensive AI usage guides.
-                    </div>
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-title">🌉 Cross-Functional Bridge</div>
-                    <div class="achievement-impact">Connector</div>
-                    <div class="achievement-description">
-                        Main POC between the Engineering Manager and Automation Consultation Team. Connected ML engineers 
-                        to Tools Engineering. Facilitated vendor onboarding and global initiatives.
-                    </div>
-                </div>
+        <section id="ai-innovation" aria-labelledby="workflow-heading">
+            <h2 id="workflow-heading">Make the work easier to pick up</h2>
+            <div class="cards">
+                <article>
+                    <h3>Test and report from shared tools</h3>
+                    <p>I helped teams run automated smoke checks on test and production builds in parallel. I built tools for TestRail run setup and reports that turn defect and test-run data into summaries leads can reuse.</p>
+                </article>
+                <article>
+                    <h3>Give requests a clear path</h3>
+                    <p>I built a Jira intake process for developer requests so teams could see who was testing what. I used Jira-to-Slack alerts to surface bugs that needed more information in the channel people already watched.</p>
+                </article>
+                <article>
+                    <h3>Put AI into repeatable tasks</h3>
+                    <p>I use AI to build apps, draft test cases from notes, help read crash logs, and find patterns in defects. I turned those uses into guides and walkthroughs so other testers could try them on their own work.</p>
+                </article>
+                <article>
+                    <h3>Reuse the work behind a report</h3>
+                    <p>I built tools that turn notes into slides and team updates. I also made a reusable self-review workflow that maps notes to goals, finds evidence gaps, and gives the writer a draft to check.</p>
+                </article>
+                <article>
+                    <h3>Reduce manual event coordination</h3>
+                    <p>I built an app that matches conference attendees by shared interests and prepares their meeting cards and emails. Organizers can work from one set of matches instead of rebuilding them across files.</p>
+                </article>
+                <article>
+                    <h3>Make staffing assumptions visible</h3>
+                    <p>I built a test-capacity estimator that uses platform coverage, kit access, setup time, and shift capacity to show what a testing schedule would take.</p>
+                </article>
             </div>
         </section>
 
-        <!-- Automation Leadership -->
-        <section id="automation" class="section">
-            <h2 class="section-title">
-                <span class="section-icon">🤖</span>
-                Automation & Infrastructure Leadership
-            </h2>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">⚡</span>
-                    Automation Consultation Team & Cross-Title Automation
-                </h3>
-                <div class="contribution-list">
-                    <div class="contribution-item">
-                        <div class="contribution-title">Automation Consultation Team Creation & Management</div>
-                        <div class="contribution-description">
-                            Built the Automation Consultation Team from the ground up. Placed testers on other titles to teach automation, 
-                            created cross-title collaboration model that scaled automation knowledge across projects.
-                        </div>
-                        <div class="impact-metric tooltip" data-tooltip="Team scaling success">User Growth</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Automation Tool Transformation</div>
-                        <div class="contribution-description">
-                            Converted "useless tool" perception into active adoption. Tracked metrics in TestRail, 
-                            demonstrated efficiency gains, motivated entire test floor involvement.
-                        </div>
-                        <div class="impact-metric">Efficiency Leader</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Automation Database & Infrastructure</div>
-                        <div class="contribution-description">
-                            Built centralized script storage, weekly report management, and automation results tracking. 
-                            Created sustainable infrastructure for knowledge sharing and progress monitoring.
-                        </div>
-                        <div class="impact-metric">Scripts Deployed</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Daily Automation Scripts</div>
-                        <div class="contribution-description">
-                            Created smoke check automation, JIRA-to-TestRail integration, JQL export scripts. 
-                            Significantly reduces daily manual work and build preparation time.
-                        </div>
-                        <div class="impact-metric tooltip" data-tooltip="Daily scripts">Time Savings</div>
-                    </div>
-                </div>
+        <section id="leadership" aria-labelledby="leadership-heading">
+            <h2 id="leadership-heading">Teach the team to own it</h2>
+            <p>I lead game QA across internal testers, external partners, Engineering, and Production. That includes deciding what we need to test, who owns it, how we cover each platform, and what risks leadership needs to see before release.</p>
+            <p>I call my approach Teach to Own. I helped build a consultation model that puts automation specialists alongside title teams so testers learn to run, maintain, and share scripts. On one title, active users grew from 7 to 47 during the first quarter of that support. I’ve shown directors and the CTO how teams use automation and where they need help.</p>
+            <p id="recognition" class="muted">Directors featured my work in global leadership presentations on practical AI adoption and cost.</p>
+            <div class="links">
+                <a href="Kenneth_Davis_Portfolio.html">More on QA and release leadership</a>
             </div>
         </section>
-
-        <!-- AI Innovation -->
-        <section id="ai-innovation" class="section">
-            <h2 class="section-title">
-                <span class="section-icon">🧠</span>
-                AI Integration & Innovation
-            </h2>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">🎯</span>
-                    AI Platform Development
-                </h3>
-                <div class="contribution-list">
-                    <div class="contribution-item">
-                        <div class="contribution-title">AI Gateway Integration</div>
-                        <div class="contribution-description">
-                            Secured API keys for Enterprise AI Gateway. Deployed VibeCoding apps across test floor. 
-                            Connected teams to AI capabilities for enhanced productivity and innovation.
-                        </div>
-                        <div class="impact-metric">Test Floor AI Access</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">AI-Powered Analysis Tools</div>
-                        <div class="contribution-description">
-                            Created callstack analysis, TTY log interpretation, test case generation from meeting notes. 
-                            Built Python code generators for image creation and Excel automation.
-                        </div>
-                        <div class="impact-metric">Multiple AI Applications</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">ML Conference Matching System</div>
-                        <div class="contribution-description">
-                            Built sophisticated Electron app with K-means clustering, constraint handling, and automated 
-                            email/card generation. Dramatically reduced conference coordination time vs manual matching.
-                        </div>
-                        <div class="impact-metric tooltip" data-tooltip="Conference automation">Efficiency Gain</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">PowerPoint Generation App</div>
-                        <div class="contribution-description">
-                            Created an AI-powered presentation generator for Automation Consultation Team check-ins. 
-                            Automates slide creation and content generation for consistent reporting.
-                        </div>
-                        <div class="impact-metric">Automated Presentations</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">🤖</span>
-                    AI-Powered Quality Analytics System (In Development)
-                </h3>
-                <div style="background: linear-gradient(135deg, #e96443 0%, #904e95 100%); color: white; padding: 25px; border-radius: 12px; margin-bottom: 20px;">
-                    <h4 style="margin-bottom: 15px; font-size: 1.2em;">🚀 Current Project: Intelligent Automation Platform</h4>
-                    <p style="font-size: 0.95em; line-height: 1.6; opacity: 0.95;">
-                        Developing AI-driven automation system that transforms manual quality assessment into intelligent, 
-                        cost-effective workflows. Implementing MVP methodology with continuous validation and iterative improvement.
-                    </p>
-                </div>
-                
-                <div class="contribution-list">
-                    <div class="contribution-item" style="border-left-color: #e74c3c;">
-                        <div class="contribution-title">Advanced AI Model Integration</div>
-                        <div class="contribution-description">
-                            Implementing custom intelligent agents using multiple language models for automated analysis 
-                            and report generation. Leveraging professional development environments for optimization and debugging.
-                        </div>
-                        <div class="impact-metric">Multi-Model AI</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #e67e22;">
-                        <div class="contribution-title">Intelligent Pattern Recognition</div>
-                        <div class="contribution-description">
-                            Building automated systems for test pattern recognition, compliance validation, and intelligent 
-                            categorization. Implementing threshold-based assessment logic with continuous iteration.
-                        </div>
-                        <div class="impact-metric">Smart Automation</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #f39c12;">
-                        <div class="contribution-title">Data Pipeline Automation</div>
-                        <div class="contribution-description">
-                            Developing automated data extraction and processing workflows with custom query optimization 
-                            and status mapping. Creating seamless integration between tracking systems and AI processors.
-                        </div>
-                        <div class="impact-metric">Automated Flow</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #27ae60;">
-                        <div class="contribution-title">Cost-Optimized Solutions</div>
-                        <div class="contribution-description">
-                            Architecting enterprise-grade systems with minimal operational costs through intelligent resource 
-                            management and optimization. Maintaining quality while achieving cost-effective operations.
-                        </div>
-                        <div class="impact-metric">Budget Efficient</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #3498db;">
-                        <div class="contribution-title">Validation Framework Development</div>
-                        <div class="contribution-description">
-                            Building comprehensive validation systems comparing automated outputs against established standards. 
-                            Ensuring accuracy through rigorous testing before deployment.
-                        </div>
-                        <div class="impact-metric">Quality Focus</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #9b59b6;">
-                        <div class="contribution-title">Engineering Collaboration</div>
-                        <div class="contribution-description">
-                            Partnering with technical teams on system architecture and implementation. Following software 
-                            development best practices including version control and iterative development.
-                        </div>
-                        <div class="impact-metric">Team Integration</div>
-                    </div>
-                </div>
-                
-                <div style="background: #fff9e6; border: 2px solid #f39c12; padding: 20px; border-radius: 10px; margin-top: 20px;">
-                    <h4 style="color: #e67e22; margin-bottom: 12px;">💡 Development Methodology</h4>
-                    <ul style="font-size: 0.9em; color: #666; line-height: 1.8; margin-left: 20px;">
-                        <li><strong>MVP Approach:</strong> Iterative development with functional validation</li>
-                        <li><strong>Agile Practices:</strong> Continuous improvement and refinement cycles</li>
-                        <li><strong>Professional Standards:</strong> Industry-standard tools and methodologies</li>
-                        <li><strong>Quality Assurance:</strong> Rigorous testing against benchmarks</li>
-                        <li><strong>Scalable Architecture:</strong> Production-ready design patterns</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">📚</span>
-                    AI Education & Training
-                </h3>
-                <div class="contribution-list">
-                    <div class="contribution-item">
-                        <div class="contribution-title">Comprehensive AI Usage Guides</div>
-                        <div class="contribution-description">
-                            Created QA-specific AI implementation guides, JQL training materials, and usage documentation. 
-                            Built AI database in JIRA and Confluence for organizational knowledge sharing.
-                        </div>
-                        <div class="impact-metric">Organization-wide Training</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Global AI Implementation Strategy</div>
-                        <div class="contribution-description">
-                            Stepped into global POC role for AI representing Test Services. Created implementation plan, 
-                            staying current with AI industry developments, presented to executives on AI future vision.
-                        </div>
-                        <div class="impact-metric">Strategic Leadership</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">AI Training & Workshops</div>
-                        <div class="contribution-description">
-                            Delivered presentations on AI usage, held walkthroughs for testers, 
-                            gave office tours for AI/ML groups, facilitated knowledge transfer sessions.
-                        </div>
-                        <div class="impact-metric">Multi-Team Training</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Infrastructure Development -->
-        <section id="infrastructure" class="section">
-            <h2 class="section-title">
-                <span class="section-icon">🏗️</span>
-                Infrastructure & Platform Development
-            </h2>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">☁️</span>
-                    Cloud & Reporting Infrastructure
-                </h3>
-                <div class="contribution-list">
-                    <div class="contribution-item">
-                        <div class="contribution-title">AWS-Hosted Reporting Platforms</div>
-                        <div class="contribution-description">
-                            Leveraged unused AWS subscriptions to host HTML reports. Created automated analysis systems 
-                            that parse financial documents and project data to generate development retrospectives and weekly status reporting 
-                            with interactive dashboards.
-                        </div>
-                        <div class="impact-metric">Multiple AWS Platforms</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">JIRA Integration Ecosystem</div>
-                        <div class="contribution-description">
-                            Built comprehensive JIRA integration: Geekbot app for Slack reporting, automated email exports, 
-                            JQL optimization for bug filtering, and direct database connectivity for analysis.
-                        </div>
-                        <div class="impact-metric">Seamless Integration</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">TestRail Automation Platform</div>
-                        <div class="contribution-description">
-                            Created apps that convert JIRA CSV imports to TestRail test cases, runs, and suites. 
-                            Eliminates manual setup time and technical skill requirements.
-                        </div>
-                        <div class="impact-metric tooltip" data-tooltip="TestRail integration">Build Efficiency</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">QA Suite Automation App</div>
-                        <div class="contribution-description">
-                            Deployed comprehensive QA automation application to production environment. 
-                            Provides integrated testing capabilities and workflow optimization.
-                        </div>
-                        <div class="impact-metric">Production Deployment</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- AWS Cloud Engineering Project -->
-        <section id="aws-project" class="section">
-            <h2 class="section-title">
-                <span class="section-icon">☁️</span>
-                Game Health Reporting System - AWS Cloud Engineering
-            </h2>
-
-            <div class="highlight-banner">
-                <div class="highlight-text">
-                    Built end-to-end automated reporting system on AWS infrastructure - reduced manual work from 2 hours/week to zero while discovering and fixing critical data accuracy issues
-                </div>
-            </div>
-
-            <div style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%); color: white; padding: 30px; border-radius: 15px; margin: 25px 0;">
-                <h3 style="text-align: center; margin-bottom: 20px; font-size: 1.5em;">🏆 Project Overview</h3>
-                <div style="font-size: 1.1em; line-height: 1.8; margin-bottom: 20px;">
-                    <strong>Title:</strong> Automated Weekly Game Health Reporting System with AWS Integration<br>
-                    <strong>Duration:</strong> November 2024<br>
-                    <strong>Role:</strong> Cloud Engineer / DevOps Engineer / QA Automation Engineer
-                </div>
-                <p style="font-size: 1.05em; line-height: 1.6;">
-                    Architected and deployed an end-to-end automated reporting system for enterprise game testing that parses PDF test reports, 
-                    generates data-driven HTML dashboards, and deploys them to secure cloud infrastructure with automated scheduling.
-                </p>
-            </div>
-
-            <div class="achievements-grid" style="margin-top: 30px;">
-                <div class="achievement-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                    <div class="achievement-title">🔍 Critical Issue Discovery</div>
-                    <div class="achievement-impact">Data Accuracy</div>
-                    <div class="achievement-description">
-                        Identified reports using template data instead of actual test results. Built validation framework 
-                        to prevent stakeholders from making decisions based on incorrect metrics.
-                    </div>
-                </div>
-
-                <div class="achievement-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                    <div class="achievement-title">⚡ 100% Automation</div>
-                    <div class="achievement-impact">2 hrs → 0 hrs</div>
-                    <div class="achievement-description">
-                        Automated entire workflow from PDF detection to CloudFront publication. Zero human intervention 
-                        required for weekly reports - scheduled Friday automation handles everything.
-                    </div>
-                </div>
-
-                <div class="achievement-card" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
-                    <div class="achievement-title">🔒 Enterprise Security</div>
-                    <div class="achievement-impact">Multi-Layer</div>
-                    <div class="achievement-description">
-                        Implemented Lambda@Edge authentication, Origin Access Control for S3, IAM least-privilege policies, 
-                        and secure credential management across services.
-                    </div>
-                </div>
-
-                <div class="achievement-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2c3e50;">
-                    <div class="achievement-title">📊 Data Processing</div>
-                    <div class="achievement-impact">645+ Hours/Week</div>
-                    <div class="achievement-description">
-                        Automated processing of 645+ testing hours and 103+ bug reports weekly through Python PDF parsing, 
-                        data validation, and dynamic HTML generation.
-                    </div>
-                </div>
-            </div>
-
-            <div class="category-section" style="margin-top: 40px;">
-                <h3 class="category-title">
-                    <span class="category-icon">☁️</span>
-                    AWS Services & Cloud Infrastructure
-                </h3>
-                <div class="contribution-list">
-                    <div class="contribution-item" style="border-left-color: #ff9900;">
-                        <div class="contribution-title">Amazon S3 - Static Website Hosting</div>
-                        <div class="contribution-description">
-                            Configured S3 buckets for static website hosting with automated file uploads via boto3 Python SDK. 
-                            Implemented bucket policies for secure access control, managing public vs. private configurations 
-                            and organized folder hierarchies for CloudFront origin.
-                        </div>
-                        <div class="impact-metric">Secure Hosting</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #146eb4;">
-                        <div class="contribution-title">Amazon CloudFront - Global CDN</div>
-                        <div class="contribution-description">
-                            Deployed CloudFront distribution for global content delivery with Origin Access Control (OAC) 
-                            for secure S3 access. Managed cache invalidation strategies, configured custom domain and HTTPS, 
-                            implemented Lambda@Edge authentication.
-                        </div>
-                        <div class="impact-metric">&lt;100ms Latency</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #d86613;">
-                        <div class="contribution-title">AWS Lambda & Lambda@Edge</div>
-                        <div class="contribution-description">
-                            Created Lambda@Edge functions for viewer request authentication with session token management. 
-                            Deployed functions to CloudFront edge locations globally, managed execution roles and permissions, 
-                            debugged using CloudWatch logs.
-                        </div>
-                        <div class="impact-metric">Edge Authentication</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #1f8b4d;">
-                        <div class="contribution-title">AWS Elastic Beanstalk</div>
-                        <div class="contribution-description">
-                            Deployed Python Flask applications with .ebextensions configuration. Implemented cron jobs 
-                            for scheduled automation (every Friday 6:50 PM UTC), managed application versions and zero-downtime 
-                            deployments with environment variables and secrets.
-                        </div>
-                        <div class="impact-metric">Automated Scheduling</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #e7157b;">
-                        <div class="contribution-title">AWS IAM - Security Management</div>
-                        <div class="contribution-description">
-                            Created IAM users, access keys, and policies following least-privilege principles. 
-                            Set up service roles for Lambda and EC2, managed cross-service permissions, 
-                            implemented secure credential management workflows.
-                        </div>
-                        <div class="impact-metric">Zero Breaches</div>
-                    </div>
-                    
-                    <div class="contribution-item" style="border-left-color: #5294cf;">
-                        <div class="contribution-title">AWS CLI & boto3 SDK Automation</div>
-                        <div class="contribution-description">
-                            Automated AWS operations via CLI commands and Python scripts using boto3 for S3, CloudFront operations. 
-                            Managed CloudFront cache invalidations programmatically, configured AWS credentials and profiles, 
-                            automated deployment workflows.
-                        </div>
-                        <div class="impact-metric">Full Automation</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">🛠️</span>
-                    Technical Architecture & Development
-                </h3>
-                
-                <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); margin-bottom: 25px;">
-                    <h4 style="color: #2c3e50; margin-bottom: 15px; font-size: 1.2em;">📐 System Architecture</h4>
-                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.9em; line-height: 2;">
-                        PDF Reports (Input)<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-                        <strong style="color: #e74c3c;">Python PDF Parser (PyPDF2)</strong><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-                        <strong style="color: #e67e22;">Data Validation Layer</strong><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-                        <strong style="color: #f39c12;">HTML Report Generator</strong><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-                        <strong style="color: #3498db;">S3 Upload (boto3)</strong><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-                        <strong style="color: #9b59b6;">CloudFront CDN (Lambda@Edge Auth)</strong><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
-                        <strong style="color: #27ae60;">Secure Public Access</strong>
-                    </div>
-                </div>
-
-                <div class="contribution-list">
-                    <div class="contribution-item">
-                        <div class="contribution-title">Python Automation & PDF Parsing</div>
-                        <div class="contribution-description">
-                            Built automation scripts using PyPDF2 for extracting test metrics from PDF reports. 
-                            Created validation framework for data accuracy, implemented dynamic HTML generation without templates, 
-                            integrated boto3 SDK for AWS operations.
-                        </div>
-                        <div class="impact-metric">Data-Driven Reports</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">DevOps & CI/CD Pipeline</div>
-                        <div class="contribution-description">
-                            Implemented automated deployment pipelines with cron scheduling (weekly Friday automation). 
-                            Created infrastructure as code using .ebextensions configuration, managed version control with Git, 
-                            implemented zero-downtime deployment strategies.
-                        </div>
-                        <div class="impact-metric">Continuous Delivery</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">JavaScript Lambda@Edge Functions</div>
-                        <div class="contribution-description">
-                            Developed authentication functions in JavaScript for CloudFront edge locations. 
-                            Implemented session token management and secure access control across global CDN infrastructure, 
-                            ensuring content protection at the edge.
-                        </div>
-                        <div class="impact-metric">Global Auth</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Monitoring & Debugging</div>
-                        <div class="contribution-description">
-                            Utilized CloudWatch for application monitoring across Lambda functions and Elastic Beanstalk deployments. 
-                            Reviewed logs for debugging, set up log groups for comprehensive application monitoring, 
-                            tracked performance metrics and error rates.
-                        </div>
-                        <div class="impact-metric">Real-Time Insights</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">🎯</span>
-                    Key Problem-Solving & Impact
-                </h3>
-                
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
-                    <div style="background: #fff3cd; border: 2px solid #ffc107; padding: 20px; border-radius: 10px;">
-                        <h4 style="color: #856404; margin-bottom: 12px;">⚠️ Problem Identified</h4>
-                        <p style="font-size: 0.95em; color: #856404; line-height: 1.5;">
-                            Discovered critical issue: reports were using <strong>template data instead of actual test results</strong>. 
-                            This could have led stakeholders to make decisions based on completely incorrect metrics.
-                        </p>
-                    </div>
-                    
-                    <div style="background: #d1ecf1; border: 2px solid #17a2b8; padding: 20px; border-radius: 10px;">
-                        <h4 style="color: #0c5460; margin-bottom: 12px;">💡 Solution Implemented</h4>
-                        <p style="font-size: 0.95em; color: #0c5460; line-height: 1.5;">
-                            Built <strong>data-driven generator</strong> that always parses actual PDFs. Created validation framework 
-                            to ensure data accuracy. Implemented comprehensive testing and review processes.
-                        </p>
-                    </div>
-                    
-                    <div style="background: #d4edda; border: 2px solid #28a745; padding: 20px; border-radius: 10px;">
-                        <h4 style="color: #155724; margin-bottom: 12px;">📈 Measurable Impact</h4>
-                        <p style="font-size: 0.95em; color: #155724; line-height: 1.5;">
-                            <strong>Time savings:</strong> 2 hours/week → 0 hours (100% automation)<br>
-                            <strong>Data accuracy:</strong> Fixed critical issue<br>
-                            <strong>Coverage:</strong> 645+ hours testing data/week<br>
-                            <strong>Security:</strong> Zero unauthorized access incidents
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">📚</span>
-                    Documentation & Best Practices
-                </h3>
-                <div class="contribution-list">
-                    <div class="contribution-item">
-                        <div class="contribution-title">Comprehensive Technical Documentation</div>
-                        <div class="contribution-description">
-                            Created AI assistant rules document to prevent future data errors, manual review process checklist, 
-                            deployment guides, troubleshooting documentation, and security procedures for team maintenance.
-                        </div>
-                        <div class="impact-metric">Knowledge Transfer</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Data Validation Framework</div>
-                        <div class="contribution-description">
-                            Implemented multi-layer validation to ensure report accuracy: PDF parsing validation, 
-                            data completeness checks, format verification, and automated testing before publication.
-                        </div>
-                        <div class="impact-metric">Quality Assurance</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Security Implementation Guide</div>
-                        <div class="contribution-description">
-                            Documented security best practices including Lambda@Edge authentication setup, Origin Access Control 
-                            configuration, IAM policy templates, and secure credential management workflows.
-                        </div>
-                        <div class="impact-metric">Security Standards</div>
-                    </div>
-                </div>
-            </div>
-
-            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 35px; border-radius: 15px; margin-top: 30px;">
-                <h3 style="text-align: center; margin-bottom: 25px; font-size: 1.4em;">💼 Professional Skills Demonstrated</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
-                    <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px;">
-                        <h4 style="margin-bottom: 12px;">☁️ AWS Cloud Engineering</h4>
-                        <ul style="font-size: 0.9em; line-height: 1.8; margin-left: 20px;">
-                            <li>S3 static website hosting</li>
-                            <li>CloudFront CDN with OAC</li>
-                            <li>Lambda@Edge authentication</li>
-                            <li>Elastic Beanstalk deployment</li>
-                            <li>IAM security management</li>
-                            <li>CloudWatch monitoring</li>
-                        </ul>
-                    </div>
-                    
-                    <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px;">
-                        <h4 style="margin-bottom: 12px;">💻 Full-Stack Development</h4>
-                        <ul style="font-size: 0.9em; line-height: 1.8; margin-left: 20px;">
-                            <li>Python (boto3, PyPDF2, Flask)</li>
-                            <li>JavaScript (Lambda@Edge)</li>
-                            <li>HTML/CSS (Responsive Design)</li>
-                            <li>Shell Scripting (Bash)</li>
-                            <li>API Integration</li>
-                            <li>Git Version Control</li>
-                        </ul>
-                    </div>
-                    
-                    <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px;">
-                        <h4 style="margin-bottom: 12px;">🔧 DevOps & Automation</h4>
-                        <ul style="font-size: 0.9em; line-height: 1.8; margin-left: 20px;">
-                            <li>CI/CD Pipeline Development</li>
-                            <li>Infrastructure as Code</li>
-                            <li>Cron Job Scheduling</li>
-                            <li>Automated Deployment</li>
-                            <li>Cache Management</li>
-                            <li>Zero-Downtime Releases</li>
-                        </ul>
-                    </div>
-                    
-                    <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px;">
-                        <h4 style="margin-bottom: 12px;">🎯 Problem Solving</h4>
-                        <ul style="font-size: 0.9em; line-height: 1.8; margin-left: 20px;">
-                            <li>Critical issue identification</li>
-                            <li>Root cause analysis</li>
-                            <li>Data validation design</li>
-                            <li>Security implementation</li>
-                            <li>Performance optimization</li>
-                            <li>Documentation creation</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div style="background: #e3f2fd; border: 2px solid #2196f3; padding: 25px; border-radius: 12px; margin-top: 30px;">
-                <h4 style="color: #1976d2; margin-bottom: 15px; font-size: 1.3em;">🎓 Career-Relevant Skills for:</h4>
-                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px;">
-                    <span style="background: #2196f3; color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.9em;">Cloud Engineer</span>
-                    <span style="background: #2196f3; color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.9em;">AWS Developer</span>
-                    <span style="background: #2196f3; color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.9em;">DevOps Engineer</span>
-                    <span style="background: #2196f3; color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.9em;">Site Reliability Engineer (SRE)</span>
-                    <span style="background: #2196f3; color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.9em;">Cloud Automation Engineer</span>
-                    <span style="background: #2196f3; color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.9em;">QA Automation Engineer</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Cross-Functional Leadership -->
-        <section id="leadership" class="section">
-            <h2 class="section-title">
-                <span class="section-icon">🌐</span>
-                Cross-Functional Leadership & Innovation
-            </h2>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">🎯</span>
-                    Executive & Strategic Engagement
-                </h3>
-                <div class="contribution-list">
-                    <div class="contribution-item">
-                        <div class="contribution-title">Chief Technology Officer Presentations</div>
-                        <div class="contribution-description">
-                            Presented automation usage and future vision directly to CTO during office visit. 
-                            Delivered strategic insights on AI/automation future for test floor transformation.
-                        </div>
-                        <div class="impact-metric">C-Level Engagement</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Director-Level AI Presentations</div>
-                        <div class="contribution-description">
-                            Delivered "AI in Action" presentation at director request. Created comprehensive summit feedback 
-                            analysis and future AI implementation recommendations sent directly to leadership.
-                        </div>
-                        <div class="impact-metric">Executive Strategy Input</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Launch Risk Report Enhancement</div>
-                        <div class="contribution-description">
-                            Collaborated with Engineering on AI-enhanced Launch Risk Report. 
-                            Provided JIRA data, reviewed dashboard concepts, established AI learning framework.
-                        </div>
-                        <div class="impact-metric">AI-Enhanced LRR</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">AI Monitoring System Integration Planning</div>
-                        <div class="contribution-description">
-                            Collaborated with Engineering team in exploratory meetings about potential AI model integration into monitoring systems. 
-                            Discussed automated defect recognition capabilities and intelligent monitoring opportunities for future automation enhancement.
-                        </div>
-                        <div class="impact-metric">Strategic Planning</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Recognition & Industry Impact -->
-        <section id="recognition" class="section">
-            <h2 class="section-title">
-                <span class="section-icon">🏅</span>
-                Recognition & Industry Leadership
-            </h2>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">🎪</span>
-                    Enterprise AI/ML Summit Leadership
-                </h3>
-                <div class="contribution-list">
-                    <div class="contribution-item">
-                        <div class="contribution-title">Summit Technical Leadership</div>
-                        <div class="contribution-description">
-                            QA representation at major enterprise summit. Built participant matching system, 
-                            managed networking logistics, received recognition from Sr. Engineering Management.
-                        </div>
-                        <div class="impact-metric">Executive Recognition</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Volunteer Program Leadership</div>
-                        <div class="contribution-description">
-                            Co-led design and execution of daily networking events and "Summit Sidekick" mentorship program. 
-                            Managed complex project across multiple phases with stakeholders and tight deadlines.
-                        </div>
-                        <div class="impact-metric">Program Management</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Conference Infrastructure</div>
-                        <div class="contribution-description">
-                            Built comprehensive ML matching system with feature engineering, constraint handling, 
-                            and professional output generation. Created cross-platform desktop experience.
-                        </div>
-                        <div class="impact-metric">Advanced ML System</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="category-section">
-                <h3 class="category-title">
-                    <span class="category-icon">🎓</span>
-                    Professional Development & Industry Engagement
-                </h3>
-                <div class="contribution-list">
-                    <div class="contribution-item">
-                        <div class="contribution-title">AI Conference & Industry Engagement</div>
-                        <div class="contribution-description">
-                            Actively attending AI conferences and industry events to stay current with emerging technologies. 
-                            Applying latest AI trends and best practices to organizational implementation planning.
-                        </div>
-                        <div class="impact-metric">Industry Knowledge</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Continuous Learning & AI Updates</div>
-                        <div class="contribution-description">
-                            Staying informed with global AI developments and testing innovations. 
-                            Translating industry insights into practical organizational applications and team development.
-                        </div>
-                        <div class="impact-metric">Knowledge Leadership</div>
-                    </div>
-                    
-                    <div class="contribution-item">
-                        <div class="contribution-title">Mentorship & Team Development</div>
-                        <div class="contribution-description">
-                            Bimonthly meetings with Sr. Director, regular skill development sessions, 
-                            teaching management styles and interpersonal skills for leadership advancement.
-                        </div>
-                        <div class="impact-metric">Leadership Development</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Innovation Timeline -->
-        <section class="section">
-            <h2 class="section-title">
-                <span class="section-icon">⏰</span>
-                Innovation Timeline & Key Milestones
-            </h2>
-
-            <div class="innovation-timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-title">🎯 Automation Platform Transformation & Automation Consultation Team Creation</div>
-                        <div class="timeline-description">
-                            Converted negative perception of automation tools into organization-wide adoption. Created the Automation Consultation Team, 
-                            established cross-title automation sharing, achieved significant user growth.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-title">🤖 AI Gateway Integration & Application Deployment</div>
-                        <div class="timeline-description">
-                            Secured API keys for Enterprise AI Gateway, deployed VibeCoding apps across test floor, 
-                            created AI-powered analysis tools and comprehensive usage guides.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-title">📊 AWS Infrastructure & Reporting Revolution</div>
-                        <div class="timeline-description">
-                            Leveraged unused AWS subscriptions for hosting. Built automated reporting platforms 
-                            that parse financial documents and project data to generate interactive dashboards with AI analysis.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-title">🎪 Enterprise AI/ML Summit Leadership</div>
-                        <div class="timeline-description">
-                            QA representation at major enterprise summit. Built ML clustering application, 
-                            managed networking programs, received Sr. Engineering Management recognition.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <div class="timeline-title">🌐 Global AI Strategy & Cross-Functional Leadership</div>
-                        <div class="timeline-description">
-                            Established global POC role for AI, staying current with industry AI developments, 
-                            connected ML engineers to Tools Engineering, facilitated vendor onboarding.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Technical Skills Portfolio -->
-        <section class="section">
-            <h2 class="section-title">
-                <span class="section-icon">💻</span>
-                Technical Skills & Platform Portfolio
-            </h2>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
-                <div style="background: #f0f8ff; border: 2px solid #4169e1; padding: 25px; border-radius: 12px;">
-                    <h4 style="color: #4169e1; margin-bottom: 15px;">🔧 Full-Stack Development</h4>
-                    <ul style="margin-left: 20px; line-height: 1.6;">
-                        <li>Python automation and AI integration</li>
-                        <li>JavaScript/Node.js applications</li>
-                        <li>HTML/CSS responsive design</li>
-                        <li>Electron cross-platform apps</li>
-                        <li>API development and integration</li>
-                    </ul>
-                </div>
-                
-                <div style="background: #f0fff0; border: 2px solid #32cd32; padding: 25px; border-radius: 12px;">
-                    <h4 style="color: #228b22; margin-bottom: 15px;">🤖 AI/ML Integration</h4>
-                    <ul style="margin-left: 20px; line-height: 1.6;">
-                        <li>Claude AI workflow automation</li>
-                        <li>Machine learning clustering (K-means, DBSCAN)</li>
-                        <li>Supervised and unsupervised models</li>
-                        <li>Feature engineering and optimization</li>
-                        <li>Production API deployment</li>
-                    </ul>
-                </div>
-                
-                <div style="background: #fffaf0; border: 2px solid #ffa500; padding: 25px; border-radius: 12px;">
-                    <h4 style="color: #ff8c00; margin-bottom: 15px;">☁️ Cloud & Infrastructure</h4>
-                    <ul style="margin-left: 20px; line-height: 1.6;">
-                        <li>AWS S3 hosting and deployment</li>
-                        <li>Enterprise security compliance</li>
-                        <li>Scalable architecture design</li>
-                        <li>Cost optimization strategies</li>
-                        <li>Multi-platform distribution</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Strategic Impact Summary -->
-        <section class="section">
-            <h2 class="section-title">
-                <span class="section-icon">🎯</span>
-                Strategic Impact & Future Vision
-            </h2>
-
-            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 35px; border-radius: 15px;">
-                <h3 style="text-align: center; margin-bottom: 25px;">Transformation Philosophy</h3>
-                <div style="font-size: 1.3em; text-align: center; margin-bottom: 25px; line-height: 1.4;">
-                    <strong>"I figure out creative AI solutions, analyze data for insights, then turn that process into an app that anyone can use at the press of a button."</strong>
-                </div>
-                
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
-                    <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px; text-align: center;">
-                        <h4>🔍 Identify</h4>
-                        <p style="font-size: 0.9em; margin-top: 10px;">Creative AI solutions for complex problems</p>
-                    </div>
-                    <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px; text-align: center;">
-                        <h4>📊 Analyze</h4>
-                        <p style="font-size: 0.9em; margin-top: 10px;">Data analysis for actionable insights</p>
-                    </div>
-                    <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px; text-align: center;">
-                        <h4>🛠️ Build</h4>
-                        <p style="font-size: 0.9em; margin-top: 10px;">Scalable applications for button-press operation</p>
-                    </div>
-                    <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px; text-align: center;">
-                        <h4>🚀 Scale</h4>
-                        <p style="font-size: 0.9em; margin-top: 10px;">Organization-wide adoption and impact</p>
-                    </div>
-                </div>
-            </div>
-
-            <div style="background: #e8f4f8; border: 2px solid #3498db; padding: 25px; border-radius: 12px; margin: 30px 0;">
-                <h4 style="color: #2980b9; margin-bottom: 15px;">🌟 Core Value Proposition</h4>
-                <p style="font-size: 1.1em; margin-bottom: 15px;">
-                    <strong>Breaking down silos between AI, Automation, and Test Services</strong> to create innovation opportunities 
-                    and scalable solutions that benefit the entire organization.
-                </p>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
-                    <div>
-                        <h5 style="color: #2c3e50;">🎯 Current Achievements</h5>
-                        <ul style="font-size: 0.9em; margin-top: 8px;">
-                            <li>Significant efficiency gains across projects</li>
-                            <li>Cultural transformation (automation adoption)</li>
-                            <li>Infrastructure working in production</li>
-                            <li>Cross-functional innovation established</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h5 style="color: #2c3e50;">🚀 Scaling Potential</h5>
-                        <ul style="font-size: 0.9em; margin-top: 8px;">
-                            <li>Enterprise-scale optimization opportunity</li>
-                            <li>Self-service platform development</li>
-                            <li>Organization-wide capability multiplication</li>
-                            <li>Sustainable innovation pipeline</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <script>
-        // Smooth scrolling navigation
-        document.addEventListener('DOMContentLoaded', function() {
-            const navItems = document.querySelectorAll('.nav-item');
-            
-            navItems.forEach(item => {
-                item.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    // Remove active class from all items
-                    navItems.forEach(nav => nav.classList.remove('active'));
-                    
-                    // Add active class to clicked item
-                    this.classList.add('active');
-                    
-                    // Scroll to section
-                    const targetId = this.getAttribute('href').substring(1);
-                    const targetSection = document.getElementById(targetId);
-                    if (targetSection) {
-                        targetSection.scrollIntoView({ 
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            });
-
-            // Update active nav item on scroll
-            const sections = document.querySelectorAll('section[id]');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const id = entry.target.getAttribute('id');
-                        navItems.forEach(nav => {
-                            nav.classList.remove('active');
-                            if (nav.getAttribute('href') === `#${id}`) {
-                                nav.classList.add('active');
-                            }
-                        });
-                    }
-                });
-            }, { threshold: 0.3 });
-
-            sections.forEach(section => observer.observe(section));
-
-            // Add hover effects to achievement cards
-            const achievementCards = document.querySelectorAll('.achievement-card');
-            achievementCards.forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-8px) scale(1.02)';
-                });
-                
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
-                });
-            });
-
-            // Add fade-in animations
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-
-            const fadeObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, observerOptions);
-
-            // Apply fade-in to sections
-            const fadeElements = document.querySelectorAll('.section, .achievement-card, .contribution-item');
-            fadeElements.forEach(element => {
-                element.style.opacity = '0';
-                element.style.transform = 'translateY(30px)';
-                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                fadeObserver.observe(element);
-            });
-        });
-    </script>
+    </main>
+    <footer>
+        <p class="wrap">Kenneth Davis · <a href="mailto:KennethDavisQA@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/kenneth-davis-977039246/">LinkedIn</a></p>
+    </footer>
 </body>
 </html>
