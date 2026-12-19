@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kenneth Davis leads game QA, helps testers own their automation, and gives directors evidence for release and investment decisions.">
-    <title>Kenneth Davis | Game QA Leadership</title>
+    <meta name="description" content="Kenneth Davis leads software QA, helps testers own their automation, and gives directors evidence for release and investment decisions.">
+    <title>Kenneth Davis | Software QA Leadership</title>
     <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
             <ul>
                 <li><a href="#leadership">Leadership</a></li>
                 <li><a href="#budget-management">Budget Management</a></li>
-                <li><a href="#act-workspace">ACT Workspace</a></li>
+                <li><a href="#automation-workspace">Automation Workspace</a></li>
                 <li><a href="#apex-legends">Apex Legends</a></li>
                 <li><a href="#achievements">Release decisions</a></li>
                 <li><a href="#automation">Automation ROI</a></li>
@@ -25,8 +25,8 @@
     <header class="hero">
         <div class="wrap">
             <h1>Kenneth Davis</h1>
-            <p class="role">Game QA leadership, culture change, and release readiness</p>
-            <p class="intro">At PlayStation, I lead game QA and help the test floor put AI and automation to work. I teach teams to own the tools they rely on, work with directors on what to pilot and how to roll it out, and bring the evidence into release decisions.</p>
+            <p class="role">Software QA leadership, culture change, and release readiness</p>
+            <p class="intro">At PlayStation, I lead QA for a live-service title and help the test floor put AI and automation to work. I teach teams to own the tools they rely on, work with directors on what to pilot and how to roll it out, and bring the evidence into release decisions.</p>
             <div class="links">
                 <a class="primary-link" href="#leadership">See how I lead</a>
                 <a href="mailto:KennethDavisQA@gmail.com">Email</a>
@@ -37,20 +37,34 @@
     <main id="main" class="wrap">
         <section id="leadership" aria-labelledby="leadership-heading">
             <h2 id="leadership-heading">Help the test floor own the work</h2>
-            <p>I built an Automation Consultation Team that puts specialists alongside game teams. Testers learn to build, run, and maintain their own scripts, then teach a teammate. I call it Teach to Own. The model grew across titles and regions, with shared playbooks and a place to find examples and code.</p>
+            <p>I built an Automation Consultation Team that puts specialists alongside title teams. Testers learn to build, run, and maintain their own scripts, then teach a teammate. I call it Teach to Own. The model grew across titles and regions, with shared playbooks and a place to find examples and code.</p>
             <p>I coach senior testers and team leads, write career recommendations, and help people get experience beyond their usual assignments. I’ve supported testers moving into Engineering. I also advise Test Services leadership on AI priorities, implementation, and the skills teams will need next. I’ve presented to directors, briefed the CTO on automation adoption, and co-presented the automation model to executives.</p>
         </section>
 
         <section id="budget-management" aria-labelledby="budget-heading">
-            <h2 id="budget-heading">Budget Management</h2>
-            <p>I prepared QA budget variance drivers across release cycles. I used prior release plans as a baseline, compared forecasts with actual spend, and showed how test scope, release milestones, and vendor staffing changed the budget. That gave QA leadership and Finance a way to review coverage and staffing alongside cost.</p>
+            <h2 id="budget-heading">Budget Management and Resource Planning</h2>
+            <p>I prepare QA budget variance drivers by comparing actual spend with prior forecasts and using the previous release as a baseline. When scope, platform coverage, or milestones move, I explain what drove the change and what the new forecast covers. QA leadership and Finance can review the cost and staffing plan together.</p>
+            <div class="cards">
+                <article>
+                    <h3>Plan staffing by milestone</h3>
+                    <p>I work through when internal and vendor testers need to ramp up and what each group will cover before and after launch.</p>
+                </article>
+                <article>
+                    <h3>Adjust coverage during launch</h3>
+                    <p>I coordinated shifts so experienced testers could monitor live activity at launch while the rest of the team validated a patch. We moved coverage between the two as demand changed.</p>
+                </article>
+                <article id="ai-innovation">
+                    <h3>Add capacity within budget</h3>
+                    <p>When physical kits were scarce, I brought IT and Test Services together to add virtual test capacity and found separate funding to cover usage.</p>
+                </article>
+            </div>
         </section>
 
-        <section id="act-workspace" aria-labelledby="act-heading">
-            <h2 id="act-heading">Build a place to run the program</h2>
-            <p>I built ACT Workspace so leads can request support, agree on training goals, see who’s assigned, and track when the title can take over. It gives the team a shared place for approved scripts, maintenance ownership, and estimates of the human effort a candidate could save.</p>
+        <section id="automation-workspace" aria-labelledby="automation-workspace-heading">
+            <h2 id="automation-workspace-heading">Automation Workspace</h2>
+            <p>I built Automation Workspace so leads can request support, agree on training goals, see who’s assigned, and track when the title can take over. It gives the team a shared place for approved scripts, maintenance ownership, and estimates of the human effort a candidate could save.</p>
             <p>For management review, I wrote RACI charts covering staffing, budget approvals, engineering support, and handoff. The charts make clear who owns the call, who does the work, and who needs to be consulted or informed. That gives both title leads a way to agree on coverage before anyone moves.</p>
-            <div class="links"><a href="Kenneth_Davis_Portfolio.html#case-study">Read the ACT Workspace case study</a></div>
+            <div class="links"><a href="Kenneth_Davis_Portfolio.html#case-study">Read the Automation Workspace case study</a></div>
         </section>
 
         <section id="apex-legends" aria-labelledby="apex-heading">
@@ -75,7 +89,7 @@
 
         <section id="automation" aria-labelledby="roi-heading">
             <h2 id="roi-heading">Show the return on each action</h2>
-            <p>I created ROI formulas and reports around completed actions. For a script run, audit, or report generation, I compare what the task took by hand with the work people still do to review and maintain it. I give directors a way to see where the team gained time and where the process got easier.</p>
+            <p>I built and run an AWS-hosted dashboard that tracks which workflows testers use and how often they finish them. The tools record each action at completion and the dashboard reconciles duplicates. I use documented manual baselines to estimate time saved, so directors can follow each estimate back to the work it represents.</p>
             <div class="cards">
                 <article>
                     <h3>Hours saved</h3>
@@ -87,9 +101,10 @@
                 </article>
                 <article>
                     <h3>Complexity reduced</h3>
-                    <p>Compare the manual steps, tools, handoffs, and specialist skills a task takes before and after.</p>
+                    <p>I rate the hardest step someone needs to complete and verify on a four-level scale. The dashboard counts how often testers finish work that now calls for the skills they already use in their role.</p>
                 </article>
             </div>
+            <p>For example, I automated suite preparation from Jira to TestRail. The tool maps fields and assembles the platform runs, then a tester reviews the plan. Each completed import gives leadership a way to see how often the team uses the simpler process.</p>
             <p>I also built the cost view for AI-assisted audits. Reusing saved assessments when the evidence is unchanged and scoring only the updates lowers repeat processing costs. The reports show leadership the cost of a fresh run, reuse, and an incremental update.</p>
         </section>
 
@@ -97,11 +112,6 @@
             <h2 id="infrastructure">Build tools people can keep using</h2>
             <p>I picked up AWS through conference work and brought it back to the test floor. I built servers for tracking automation usage and ROI, running report pipelines, and pushing patches to tools people already use. Those tools pick up patches automatically, which replaced separate downloads and installs for each update.</p>
             <p>I also set up the logs and checkpoints so I can see which data was refreshed, which analysis finished, and which report went out. When the data informs an executive decision, I want to be able to go back and show exactly what the report used.</p>
-        </section>
-
-        <section id="ai-innovation" aria-labelledby="capacity-heading">
-            <h2 id="capacity-heading">Make capacity go further</h2>
-            <p>When physical test kits were in short supply, I brought IT and Test Services stakeholders together to set up virtual machines for work that could run there. I found an internal funding option that helped Test Services add capacity while keeping physical kits available for tests that needed them.</p>
         </section>
 
         <section id="recognition" aria-labelledby="conference-heading">
