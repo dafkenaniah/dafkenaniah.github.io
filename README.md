@@ -8,7 +8,8 @@ I lead software QA at PlayStation and built a global automation program across S
 - [One-click AI workflows](index.html#ai-adoption)
 - [Release and waiver reviews](index.html#achievements)
 - [Automation ROI](index.html#automation)
-- [AWS and tool updates](index.html#aws-project)
+- [Technology integration and workflow pipeline development](index.html#aws-project)
+- [Education](index.html#education)
 - [Certifications](index.html#certifications)
 
 Open `index.html` in a browser to preview the portfolio locally.
